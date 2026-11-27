@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página no encontrada · {{ site.Params.siteName }}</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="{{ site.Params.themeColor }}">
+  <meta name="color-scheme" content="light">
+  {{/* Absolute URLs on purpose: with a custom domain this page is served at any path depth. */}}
+  <link rel="icon" href="{{ "assets/favicon/favicon.ico" | absURL }}" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "assets/favicon/favicon-32.png" | absURL }}">
+  <link rel="apple-touch-icon" href="{{ "assets/favicon/apple-touch-icon.png" | absURL }}">
+  <link rel="preload" href="{{ "assets/fonts/Redaction-Regular.woff2" | absURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "assets/fonts/Redaction-Bold.woff2" | absURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ "styles.css" | absURL }}">
+</head>
+<body class="notfound">
+  <main>
+    <div class="wrap">
+      <picture>
+        <source type="image/webp" srcset="{{ "assets/logos/logo-stacked-onyx.webp" | absURL }}">
+        <img class="logo" src="{{ "assets/logos/logo-stacked-onyx.png" | absURL }}" width="1200" height="1153" alt="Notaría Pública 37">
+      </picture>
+      <p class="label">Error 404</p>
+      <h1>Página no encontrada</h1>
+      <p>La página que busca no existe o fue movida.</p>
+      <a class="btn btn-primary" href="{{ "/" | absURL }}">Ir al inicio</a>
+    </div>
+  </main>
+</body>
+</html>

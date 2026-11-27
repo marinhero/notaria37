@@ -1,0 +1,4 @@
+{{- $p := site.Params -}}
+{{- $address := dict "@type" "PostalAddress" "streetAddress" $p.streetAddress "postalCode" $p.postalCode "addressLocality" $p.locality "addressRegion" $p.region "addressCountry" "MX" -}}
+{{- $data := dict "@context" "https://schema.org" "@type" "Notary" "name" $p.siteName "description" $p.notary "url" site.Home.Permalink "image" ($p.ogImage | absURL) "telephone" $p.phoneE164 "email" $p.email "address" $address -}}
+  <script type="application/ld+json">{{ $data | jsonify (dict "indent" "  ") | safeJS }}</script>

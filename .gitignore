@@ -1,2 +1,5 @@
 notaria37-web.zip
 reference/
+public/
+resources/
+.hugo_build.lock

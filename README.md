@@ -1,6 +1,6 @@
 # Notaría Pública No. 37 — sitio web
 
-Sitio estático de una página hecho con [Hugo](https://gohugo.io/) (v0.170.1). Sin JavaScript ni recursos externos. Identidad gráfica en `BRAND.md`.
+Sitio estático de una página hecho con [Hugo](https://gohugo.io/) (v0.170.1). Sin JavaScript ni recursos externos.
 
 ## Vista previa local
 

@@ -3,3 +3,5 @@ reference/
 public/
 resources/
 .hugo_build.lock
+BRAND.md
+PROMPT.md

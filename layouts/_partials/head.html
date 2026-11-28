@@ -1,9 +1,11 @@
 {{- $p := site.Params -}}
+{{- $desc := printf "%s en %s, %s. %s, %s. Contáctenos por teléfono, WhatsApp o correo." $p.siteName $p.locality $p.region $p.notaryName $p.notaryTitle -}}
+{{- $short := printf "%s, %s. %s, %s." $p.notaryName $p.notaryTitle $p.locality $p.region -}}
 {{- $img := $p.ogImage | absURL -}}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.Title }}</title>
-  <meta name="description" content="{{ $p.description }}">
+  <meta name="description" content="{{ $desc }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <meta name="theme-color" content="{{ $p.themeColor }}">
   <meta name="color-scheme" content="light">
@@ -17,14 +19,14 @@
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="{{ $p.siteName }}">
   <meta property="og:title" content="{{ site.Title }}">
-  <meta property="og:description" content="{{ $p.shortDescription }}">
+  <meta property="og:description" content="{{ $short }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:image" content="{{ $img }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ site.Title }}">
-  <meta name="twitter:description" content="{{ $p.shortDescription }}">
+  <meta name="twitter:description" content="{{ $short }}">
   <meta name="twitter:image" content="{{ $img }}">
 
   <link rel="preload" href="{{ "assets/fonts/Redaction-Regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>

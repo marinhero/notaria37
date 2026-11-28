@@ -2,7 +2,7 @@
 {{- $p := site.Params }}
     <div class="stage">
       <div class="card">
-        <h1 class="sr-only">Notaría Pública No. 37 — Lic. Gerardo Marín Alcaraz Córdova</h1>
+        <h1 class="sr-only">{{ $p.siteName }} — {{ $p.notaryName }}</h1>
         <picture class="logo">
           <source type="image/webp" srcset="{{ "assets/logos/logo-horizontal-signature-onyx.webp" | relURL }}">
           <img src="{{ "assets/logos/logo-horizontal-signature-onyx.png" | relURL }}" width="1200" height="469" alt="Notaría 37, Lic. Gerardo M. Alcaraz">
@@ -12,7 +12,7 @@
         {{/* TODO: horario de atención (no proporcionado) */}}
         <address class="contact" id="contacto">
           <div class="line"><a href="{{ $p.phoneLink }}">{{ partial "icon.html" "phone" }}{{ $p.phone }}</a></div>
-          <div class="line"><a href="{{ $p.whatsappLink }}" target="_blank" rel="noopener">{{ partial "icon.html" "whatsapp" }}<span class="sr-only">WhatsApp </span>{{ $p.whatsapp }}</a></div>
+          <div class="line"><a href="{{ printf "https://wa.me/%s?text=%s" $p.whatsappNumber (replace (urlquery $p.whatsappMessage) "+" "%20") | safeURL }}" target="_blank" rel="noopener">{{ partial "icon.html" "whatsapp" }}<span class="sr-only">WhatsApp </span>{{ $p.whatsapp }}</a></div>
           <div class="line"><a href="mailto:{{ $p.email }}">{{ partial "icon.html" "mail" }}{{ $p.email }}</a></div>
           <div class="line addr">{{ partial "icon.html" "pin" }}<p>{{ $p.addressLine1 }}<br>{{ $p.addressLine2 }} · <a class="map-link" href="{{ $p.mapsURL }}" target="_blank" rel="noopener">Ver mapa</a></p></div>
           <div class="line save"><a href="{{ "contacto.vcf" | relURL }}" download="contacto.vcf">{{ partial "icon.html" "download" }}Guardar contacto</a></div>

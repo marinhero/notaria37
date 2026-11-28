@@ -6,10 +6,9 @@ enableRobotsTXT = true
 disableKinds = ["page", "section", "taxonomy", "term", "RSS"]
 
 [params]
-  description = "Notaría Pública No. 37 en Zacapu, Michoacán. Lic. Gerardo Marín Alcaraz Córdova, Notario Público No. 37. Contáctenos por teléfono, WhatsApp o correo."
-  shortDescription = "Lic. Gerardo Marín Alcaraz Córdova, Notario Público No. 37. Zacapu, Michoacán."
   siteName = "Notaría Pública No. 37"
-  notary = "Lic. Gerardo Marín Alcaraz Córdova, Notario Público No. 37"
+  notaryName = "Lic. Gerardo Marín Alcaraz Córdova"
+  notaryTitle = "Notario Público No. 37"
   themeColor = "#a67c52"
   ogImage = "assets/img/og-image.jpg"
   # Contacto: edite aquí y se actualiza en todo el sitio.
@@ -17,7 +16,8 @@ disableKinds = ["page", "section", "taxonomy", "term", "RSS"]
   phoneLink = "tel:+524363630717"
   phoneE164 = "+524363630717"
   whatsapp = "442 668 50 94"
-  whatsappLink = "https://wa.me/524426685094"
+  whatsappNumber = "524426685094"
+  whatsappMessage = "Hola, quisiera información sobre un trámite."
   email = "not37zacapu@hotmail.com"
   streetAddress = "Álvaro Obregón y 20 de Noviembre, Col. Centro"
   postalCode = "58600"

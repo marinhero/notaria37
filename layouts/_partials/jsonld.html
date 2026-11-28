@@ -6,5 +6,5 @@
 {{- range .days -}}{{- $days = $days | append (printf "https://schema.org/%s" .) -}}{{- end -}}
 {{- $hours = $hours | append (dict "@type" "OpeningHoursSpecification" "dayOfWeek" $days "opens" .opens "closes" .closes) -}}
 {{- end -}}
-{{- $data := dict "@context" "https://schema.org" "@type" "Notary" "name" $p.siteName "description" (printf "%s, %s" $p.notaryName $p.notaryTitle) "url" site.Home.Permalink "image" ($p.ogImage | absURL) "telephone" $p.phoneE164 "email" $p.email "address" $address "openingHoursSpecification" $hours -}}
+{{- $data := dict "@context" "https://schema.org" "@type" "Notary" "name" $p.siteName "description" (printf "%s, %s" $p.notaryName $p.notaryTitle) "url" site.Home.Permalink "image" ($p.ogImage | absURL) "telephone" $p.phoneE164 "email" $p.email "address" $address "openingHoursSpecification" $hours "hasMap" $p.mapsURL -}}
   <script type="application/ld+json">{{ $data | jsonify (dict "indent" "  ") | safeJS }}</script>

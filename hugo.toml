@@ -25,7 +25,7 @@ disableKinds = ["page", "section", "taxonomy", "term", "RSS"]
   region = "Michoacán"
   addressLine1 = "Álvaro Obregón y 20 de Noviembre"
   addressLine2 = "Col. Centro, 58600"
-  mapsURL = "https://www.google.com/maps/search/?api=1&query=%C3%81lvaro+Obreg%C3%B3n+y+20+de+Noviembre%2C+Col.+Centro%2C+58600+Zacapu%2C+Michoac%C3%A1n"
+  mapsURL = "https://maps.app.goo.gl/uhuAJRk2NsvCptqs7"
   # Horario de atención. days: nombres de schema.org (JSON-LD); label: texto visible; opens/closes: HH:MM de 24 h.
   [[params.hours]]
     label = "Lunes a viernes"

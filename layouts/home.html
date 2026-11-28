@@ -11,12 +11,12 @@
         <p class="place">Zacapu, Michoacán</p>
         {{/* TODO: horario de atención (no proporcionado) */}}
         <address class="contact" id="contacto">
-          <div class="line"><a href="{{ $p.phoneLink }}">{{ $p.phone }}</a></div>
-          <div class="line"><span class="tag">WhatsApp</span><a href="{{ $p.whatsappLink }}" target="_blank" rel="noopener">{{ $p.whatsapp }}</a></div>
-          <div class="line"><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></div>
-          <p class="addr">{{ $p.addressLine1 }}<br>{{ $p.addressLine2 }} · <a class="map-link" href="{{ $p.mapsURL }}" target="_blank" rel="noopener">Ver mapa</a></p>
+          <div class="line"><a href="{{ $p.phoneLink }}">{{ partial "icon.html" "phone" }}{{ $p.phone }}</a></div>
+          <div class="line"><a href="{{ $p.whatsappLink }}" target="_blank" rel="noopener">{{ partial "icon.html" "whatsapp" }}<span class="sr-only">WhatsApp </span>{{ $p.whatsapp }}</a></div>
+          <div class="line"><a href="mailto:{{ $p.email }}">{{ partial "icon.html" "mail" }}{{ $p.email }}</a></div>
+          <div class="line addr">{{ partial "icon.html" "pin" }}<p>{{ $p.addressLine1 }}<br>{{ $p.addressLine2 }} · <a class="map-link" href="{{ $p.mapsURL }}" target="_blank" rel="noopener">Ver mapa</a></p></div>
+          <div class="line save"><a href="{{ "contacto.vcf" | relURL }}" download="contacto.vcf">{{ partial "icon.html" "download" }}Guardar contacto</a></div>
         </address>
-        <p class="save"><a href="{{ "contacto.vcf" | relURL }}" download="contacto.vcf">Guardar contacto</a></p>
       </div>
       <figure class="map">
         <a href="{{ $p.mapsURL }}" target="_blank" rel="noopener">

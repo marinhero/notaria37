@@ -48,45 +48,58 @@ a:hover { color: var(--chamoisee-text); }
 
 main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px var(--gutter); }
 
-.stage { width: 100%; max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: center; }
-.map { margin: 0; width: 100%; max-width: 480px; }
+.stage { width: 100%; max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: stretch; }
+.map { margin: 0 auto; width: 100%; max-width: 480px; }
 .map > a { display: block; overflow: hidden; border: 1px solid var(--timberwolf); border-radius: 20px; line-height: 0; }
 .map img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
 .map figcaption { margin-top: 8px; text-align: right; font-size: 0.8125rem; line-height: 1.3; }
 .map figcaption a { color: var(--chamoisee-text); }
 .card { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.logo { display: block; width: 400px; max-width: 100%; }
+.logo { display: block; width: 100%; max-width: 440px; }
+/* top: the PNG has ~1.8% transparent padding, pulled out so the map can align with the ink. translateX: optical centering, the wordmark (N stem to the 7 diagonal, ink x 23-1150 of 1200) sits 1.1% left of the box center because the feather and signature tail overhang right. */
+.logo img { width: 100%; margin-top: -1.8%; transform: translateX(1.1%); }
 
 .role { margin: 20px 0 0; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.3; }
 .place { margin: 2px 0 0; font-style: italic; font-size: 1.1rem; line-height: 1.3; }
 .nf-title { margin: 4px 0 0; font-size: 1.75rem; line-height: 1.2; }
 
 /* Contacto */
-.contact { margin: 20px 0 0; font-style: normal; font-size: 1.25rem; }
-.line { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; }
-.line a { display: inline-flex; align-items: center; min-height: 44px; }
-.tag { font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--chamoisee-text); }
-.addr { margin: 4px 0 0; line-height: 1.4; }
+.contact { width: fit-content; max-width: 100%; margin: 20px auto 0; text-align: left; font-style: normal; font-size: 1.25rem; }
+.line { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.line a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
+.ico { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--chamoisee); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.addr { align-items: flex-start; margin-top: 4px; line-height: 1.4; }
+.addr .ico { margin-top: calc((1.4em - 20px) / 2); }
+.addr p { margin: 0; }
 .map-link { display: inline-block; padding: 12px 2px; font-size: 1.05rem; }
 
-.save { margin: 0; font-size: 1.05rem; }
-.save a { display: inline-flex; align-items: center; min-height: 44px; color: var(--chamoisee-text); }
+.line.save { margin-top: 12px; font-size: 1.05rem; }
+.save a { color: var(--chamoisee-text); }
 .save a:hover { color: var(--onyx); }
+
+/* 404 (centered single column) */
+.nf { align-items: center; text-align: center; }
+.nf .logo img { margin: 0; }
+.nf .save { margin: 0; font-size: 1.05rem; }
+.nf .save a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Footer */
 .site-footer { background: var(--onyx); border-top: 3px solid var(--chamoisee); color: var(--white); text-align: center; padding: 14px var(--gutter); }
 .site-footer p { margin: 0; font-size: 0.9rem; line-height: 1.4; }
 
+@media (max-width: 400px) {
+  .contact { font-size: 1.1rem; }
+}
+
 @media (min-width: 640px) {
   :root { --gutter: 32px; }
   main { padding-top: 48px; padding-bottom: 48px; }
-  .logo { width: 440px; }
   .role { margin-top: 28px; }
   .contact { margin-top: 28px; }
 }
 
 @media (min-width: 768px) {
-  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; }
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 40px; }
 }
 
 @media (min-width: 1000px) {

@@ -19,7 +19,7 @@ Abra http://localhost:1313/.
 
 ## Dónde editar
 
-- **Datos de contacto** (teléfonos, WhatsApp, correo, dirección, mapa, sitio): sección `[params]` de `hugo.toml`. Se usan en la página, el pie y los datos estructurados (JSON-LD). `static/contacto.vcf` es una vCard 3.0 con finales de línea CRLF y se edita aparte.
+- **Datos de contacto** (teléfonos, WhatsApp, correo, dirección, mapa, sitio): sección `[params]` de `hugo.toml`. Se usan en la página y en los datos estructurados (JSON-LD). `static/contacto.vcf` es una vCard 3.0 con finales de línea CRLF y se edita aparte.
 - **Plantillas**: `layouts/` (parciales en `layouts/_partials/`). **Estilos**: `static/styles.css`.
 - **Imágenes y tipografías**: `static/assets/` (se sirven en `/assets/...`).
 - `robots.txt` y `sitemap.xml` los genera Hugo.

@@ -1,74 +1,31 @@
-{{ define "header" }}
+{{ define "main" }}
 {{- $p := site.Params }}
-  <header class="hero">
-      <picture class="hero-bg">
-        <source type="image/webp" srcset="{{ "assets/img/hero-escritorio.webp" | relURL }}">
-        <img src="{{ "assets/img/hero-escritorio.jpg" | relURL }}" width="1920" height="960" alt="">
-      </picture>
-      <div class="wrap">
-        <h1 id="titulo" class="sr-only">Notaría Pública No. 37 — Lic. Gerardo Marín Alcaraz Córdova</h1>
-        <picture class="hero-logo">
+    <div class="stage">
+      <div class="card">
+        <h1 class="sr-only">Notaría Pública No. 37 — Lic. Gerardo Marín Alcaraz Córdova</h1>
+        <picture class="logo">
           <source type="image/webp" srcset="{{ "assets/logos/logo-horizontal-signature-onyx.webp" | relURL }}">
           <img src="{{ "assets/logos/logo-horizontal-signature-onyx.png" | relURL }}" width="1200" height="469" alt="Notaría 37, Lic. Gerardo M. Alcaraz">
         </picture>
-        <p class="hero-role">Notario Público</p>
-        <p class="hero-place">Zacapu, Michoacán</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="{{ $p.phoneLink }}">Llamar</a>
-          <a class="btn btn-outline" href="{{ $p.whatsappLink }}" target="_blank" rel="noopener">WhatsApp</a>
-        </div>
-      </div>
-  </header>
-{{- end }}
-
-{{ define "main" }}
-{{- $p := site.Params }}
-
-    <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="wrap">
-        <h2 class="label" id="contacto-titulo">Contacto</h2>
+        <p class="role">Notario Público</p>
+        <p class="place">Zacapu, Michoacán</p>
         {{/* TODO: horario de atención (no proporcionado) */}}
-        <ul class="cards">
-          <li>
-            <div class="card">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.5a11 11 0 0 0 6 6l1.5-2.3L20 15.5V19a1.5 1.5 0 0 1-1.5 1.5A15.5 15.5 0 0 1 3.5 5.5 1.5 1.5 0 0 1 5 4z"/></svg>
-              <div class="card-body">
-                <p class="label">Teléfono</p>
-                <a href="{{ $p.phoneLink }}">{{ $p.phone }}</a>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="card">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4A8 8 0 1 1 8 18.8L4 20z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-.8.8a3.5 3.5 0 0 1-1.5-1.5l.8-.8-1-2L9 9.5z"/></svg>
-              <div class="card-body">
-                <p class="label">WhatsApp</p>
-                <a href="{{ $p.whatsappLink }}" target="_blank" rel="noopener">{{ $p.whatsapp }}</a>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="card">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
-              <div class="card-body">
-                <p class="label">Correo</p>
-                <a href="mailto:{{ $p.email }}">{{ $p.email }}</a>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="card">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
-              <div class="card-body">
-                <p class="label">Dirección</p>
-                <address>{{ $p.address }}</address>
-                <a class="more" href="{{ $p.mapsURL }}" target="_blank" rel="noopener">Ver en el mapa</a>
-              </div>
-            </div>
-          </li>
-        </ul>
+        <address class="contact" id="contacto">
+          <div class="line"><a href="{{ $p.phoneLink }}">{{ $p.phone }}</a></div>
+          <div class="line"><span class="tag">WhatsApp</span><a href="{{ $p.whatsappLink }}" target="_blank" rel="noopener">{{ $p.whatsapp }}</a></div>
+          <div class="line"><a href="mailto:{{ $p.email }}">{{ $p.email }}</a></div>
+          <p class="addr">{{ $p.addressLine1 }}<br>{{ $p.addressLine2 }} · <a class="map-link" href="{{ $p.mapsURL }}" target="_blank" rel="noopener">Ver mapa</a></p>
+        </address>
         <p class="save"><a href="{{ "contacto.vcf" | relURL }}" download="contacto.vcf">Guardar contacto</a></p>
       </div>
-    </section>
-
+      <figure class="map">
+        <a href="{{ $p.mapsURL }}" target="_blank" rel="noopener">
+          <picture>
+            <source type="image/webp" srcset="{{ "assets/img/mapa.webp" | relURL }}">
+            <img src="{{ "assets/img/mapa.png" | relURL }}" width="768" height="576" alt="Mapa: {{ $p.addressLine1 }}, Zacapu" loading="lazy">
+          </picture>
+        </a>
+        <figcaption><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></figcaption>
+      </figure>
+    </div>
 {{- end }}

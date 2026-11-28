@@ -23,10 +23,9 @@ disableKinds = ["page", "section", "taxonomy", "term", "RSS"]
   postalCode = "58600"
   locality = "Zacapu"
   region = "Michoacán"
-  address = "Álvaro Obregón y 20 de Noviembre, Col. Centro, 58600, Zacapu, Michoacán"
+  addressLine1 = "Álvaro Obregón y 20 de Noviembre"
+  addressLine2 = "Col. Centro, 58600"
   mapsURL = "https://www.google.com/maps/search/?api=1&query=%C3%81lvaro+Obreg%C3%B3n+y+20+de+Noviembre%2C+Col.+Centro%2C+58600+Zacapu%2C+Michoac%C3%A1n"
-  displaySite = "notaria37mich.com"
-
 [sitemap]
   changefreq = "monthly"
   priority = 0.5

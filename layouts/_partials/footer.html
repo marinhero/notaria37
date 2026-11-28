@@ -1,12 +1,3 @@
   <footer class="site-footer">
-    <div class="quill-strip" role="presentation"></div>
-    <div class="wrap">
-      <picture>
-        <source type="image/webp" srcset="{{ "assets/logos/logo-stacked-white.webp" | relURL }}">
-        <img src="{{ "assets/logos/logo-stacked-white.png" | relURL }}" width="1200" height="1154" alt="Notaría Pública 37" loading="lazy">
-      </picture>
-      <address>{{ site.Params.address }}</address>
-      <p><a href="{{ site.Home.Permalink }}">{{ site.Params.displaySite }}</a></p>
-      <p class="copy">© {{ now.Year }} {{ site.Params.siteName }}</p>
-    </div>
+    <p>© {{ now.Year }} {{ site.Params.siteName }}</p>
   </footer>

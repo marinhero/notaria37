@@ -15,18 +15,19 @@
   <link rel="preload" href="{{ "assets/fonts/Redaction-Bold.woff2" | absURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ "styles.css" | absURL }}">
 </head>
-<body class="notfound">
+<body>
   <main>
-    <div class="wrap">
-      <picture>
-        <source type="image/webp" srcset="{{ "assets/logos/logo-stacked-onyx.webp" | absURL }}">
-        <img class="logo" src="{{ "assets/logos/logo-stacked-onyx.png" | absURL }}" width="1200" height="1153" alt="Notaría Pública 37">
+    <div class="card">
+      <picture class="logo">
+        <source type="image/webp" srcset="{{ "assets/logos/logo-horizontal-signature-onyx.webp" | absURL }}">
+        <img src="{{ "assets/logos/logo-horizontal-signature-onyx.png" | absURL }}" width="1200" height="469" alt="Notaría Pública 37">
       </picture>
-      <p class="label">Error 404</p>
-      <h1>Página no encontrada</h1>
-      <p>La página que busca no existe o fue movida.</p>
-      <a class="btn btn-primary" href="{{ "/" | absURL }}">Ir al inicio</a>
+      <p class="role">Error 404</p>
+      <h1 class="nf-title">Página no encontrada</h1>
+      <p class="place">La página que busca no existe o fue movida.</p>
+      <p class="save"><a href="{{ "/" | absURL }}">Ir al inicio</a></p>
     </div>
   </main>
+{{ partial "footer.html" . }}
 </body>
 </html>

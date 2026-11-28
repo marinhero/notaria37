@@ -48,7 +48,9 @@ a:hover { color: var(--chamoisee-text); }
 
 main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px var(--gutter); }
 
-.stage { width: 100%; max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; justify-items: stretch; }
+.stage { --gap: 32px; position: relative; container-type: inline-size; width: 100%; max-width: 1040px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); justify-items: stretch; }
+/* decorative hairline between the stacked card and map (mobile) */
+.stage .card::after { content: ""; display: block; width: 56px; height: 1px; margin-top: 24px; background: var(--chamoisee); }
 .map { margin: 0 auto; width: 100%; max-width: 480px; }
 .map > a { display: block; overflow: hidden; border: 1px solid var(--timberwolf); border-radius: 20px; line-height: 0; }
 .map img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
@@ -99,11 +101,14 @@ main { flex: 1; display: flex; align-items: center; justify-content: center; pad
 }
 
 @media (min-width: 768px) {
-  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 40px; }
+  .stage { --gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .stage .card::after { display: none; }
+  /* decorative hairline centered in the column gap, vertically centered on the map panel (map height = 3/4 of its width, width = min(480px, column)) */
+  .stage::before { content: ""; position: absolute; left: 50%; top: calc(min(480px, (100cqw - var(--gap)) / 2) * 0.375 - 70px); width: 1px; height: 140px; background: var(--chamoisee); pointer-events: none; }
 }
 
 @media (min-width: 1000px) {
-  .stage { gap: 64px; }
+  .stage { --gap: 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

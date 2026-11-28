@@ -14,7 +14,7 @@
 
   --font: "Redaction", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --gutter: 20px;
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
